@@ -1,0 +1,184 @@
+🎨 Visual Style of the Transcript Viewer
+🧱 Overall Design Theme
+Discord-like styling
+
+The site mimics the exact look and feel of Discord's chat UI, including:
+
+Message layout
+
+Avatar circles
+
+Role colors
+
+Mentions
+
+Embeds
+
+Buttons and reactions
+
+Minimal & Clean
+
+No extra branding clutter — focus is entirely on the message content.
+
+Layout is full-height, centered, with soft tones.
+
+Dark Mode UI (presumed)
+
+Based on typical Discord transcript styling and absence of explicit color styling, it's probably using a dark background with light text.
+
+🎛️ Components Style Breakdown
+💬 discord-message
+Message Bubble:
+
+Message aligned left with some margin/padding.
+
+Displays:
+
+Avatar (small, rounded)
+
+Username (bold, colored)
+
+Role (subtext, colored or grey)
+
+Message content (normal text)
+
+Username Styling:
+
+Colored according to role, e.g.:
+
+#f8bf43 = yellowish for bot
+
+#daa6f5 = purple-pink for support staff
+
+#000000 = default/black (maybe unstyled)
+
+Mentions:
+
+Rendered as pill-shaped with soft background (<discord-mention type="user">).
+
+Example: @Reinhardt highlighted in a box, colored based on role.
+
+Reactions/Buttons:
+
+Buttons like:
+
+Get log (secondary)
+
+Delete channel (destructive, red)
+
+Styled just like Discord buttons:
+
+Rounded corners
+
+Hover effect
+
+Destructive buttons in red tones
+
+🖼️ Embeds
+<discord-embed> shows link previews.
+
+Styled like Discord's link cards:
+
+Colored border on the left
+
+Title and description in smaller text
+
+Slight shadow or outline effect
+
+📌 Header
+<discord-header> shows:
+
+Server name: Fakepixel Support
+
+Channel name: closed-60489
+
+Icon: Discord server icon (small rounded image)
+
+Subheading: Password Reset
+
+Font and spacing mimic Discord’s sidebar/header style.
+
+⏱️ Timestamps
+Every message includes an ISO timestamp like:
+
+makefile
+Copy
+Edit
+2025-07-12T05:55:40.998Z
+Likely formatted visually as:
+
+Today at 11:55 AM
+
+Or July 12, 2025
+
+🧩 Layout
+Full height (min-height: 100vh)
+
+Messages stacked vertically
+
+Scrollable if too long
+
+Soft transitions for hover/focus
+
+Responsive on mobile via <meta viewport> tag
+
+🔠 Fonts & Text
+Likely using system UI fonts or Discord's:
+
+font-family: "gg sans", "Segoe UI", sans-serif; (or similar)
+
+Text hierarchy:
+
+Username = bold
+
+Role = small + color
+
+Message = regular weight
+
+Mentions = background pill + lighter text
+
+🧪 Color Palette (based on roles + components)
+Element	Color (hex)	Purpose
+Bot role color	#f8bf43	Yellow-gold highlight
+Support Staff color	#daa6f5	Purple-pink highlight
+Default/no role	#000000	Plain user
+Mentions background	light blue/grey	Highlight user mentions
+Destructive buttons	Red shades	Delete/ban actions
+Button hover	Slightly darker	Visual feedback
+
+🧩 Style Source
+The style and layout are not hand-coded manually, but provided by:
+
+📦 @derockdev/discord-components-core
+
+This component library includes all styles, scripts, and templates to render Discord-like UI via Web Components. You just pass in the data using HTML tags like:
+
+html
+Copy
+Edit
+<discord-message profile="123">
+  Hello there!
+</discord-message>
+And the component renders:
+
+Avatar
+
+Name
+
+Timestamp
+
+Styled bubble
+
+✅ Summary
+The style of this website is:
+
+Fully Discord-themed — mimics native chat UI.
+
+Uses web components for message rendering.
+
+Stylish, responsive, and clean layout.
+
+Leverages role-based colors, embeds, buttons, and interactive features.
+
+No external CSS visible in curl, because styles are built into the JS component library.
+

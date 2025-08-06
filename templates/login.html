@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login - FxG Support{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full animate-bounce-in">
+        <!-- Login Card -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 shadow-2xl border border-white/20">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow">
+                    <i class="fab fa-discord text-white text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
+                    Welcome to FxG
+                </h1>
+                <p class="text-gray-600 text-lg">Transcript Viewer</p>
+            </div>
+
+            <!-- Login Button -->
+            <div class="mb-8">
+                <a href="{{ url_for('login') }}" 
+                   class="w-full flex items-center justify-center space-x-3 bg-discord hover:bg-discord/90 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg group">
+                    <i class="fab fa-discord text-xl group-hover:animate-pulse"></i>
+                    <span>Continue with Discord</span>
+                </a>
+            </div>
+
+            <!-- Features List -->
+            <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-6 border border-primary/10">
+                <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-star mr-2 text-yellow-500"></i>
+                    What you'll get:
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check-circle mr-3 text-green-500 flex-shrink-0"></i>
+                        <span>Access to all your ticket transcripts</span>
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-shield-alt mr-3 text-blue-500 flex-shrink-0"></i>
+                        <span>Secure and private data storage</span>
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-chart-line mr-3 text-purple-500 flex-shrink-0"></i>
+                        <span>Detailed analytics and insights</span>
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-mobile-alt mr-3 text-indigo-500 flex-shrink-0"></i>
+                        <span>Mobile-friendly interface</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-500">
+                    By continuing, you agree to our 
+                    <a href="#" class="text-primary hover:text-primary/80 font-medium">Terms of Service</a> 
+                    and 
+                    <a href="#" class="text-primary hover:text-primary/80 font-medium">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Additional Info Cards -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 text-center animate-slide-up" style="animation-delay: 0.3s">
+                <div class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-users text-green-500 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">24/7 Support</h4>
+                <p class="text-sm text-gray-600">Our team is always here to help</p>
+            </div>
+            
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 text-center animate-slide-up" style="animation-delay: 0.4s">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-lightning-bolt text-blue-500 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Fast Response</h4>
+                <p class="text-sm text-gray-600">Quick ticket resolution times</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

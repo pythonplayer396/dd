@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FxG Transcript Viewer{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        discord: '#5865f2'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-primary via-purple-600 to-secondary min-h-screen">
+    <div class="min-h-screen flex flex-col">
+        {% if session.user %}
+        <!-- Navigation Header -->
+        <nav class="bg-white/95 backdrop-blur-md border-b border-white/20 shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo and Navigation -->
+                    <div class="flex items-center space-x-8">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse-slow">
+                                <i class="fas fa-ticket-alt text-white text-lg"></i>
+                            </div>
+                            <span class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                                FxG Transcripts
+                            </span>
+                        </div>
+                        
+                        <!-- Navigation Menu -->
+                        <div class="hidden md:flex space-x-6">
+                            <a href="{{ url_for('index') }}" class="nav-link text-gray-700 hover:text-primary transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-primary/10">
+                                <i class="fas fa-home mr-2"></i>Home
+                            </a>
+                            <div class="relative group">
+                                <button class="nav-link text-gray-700 hover:text-primary transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-primary/10 flex items-center">
+                                    <i class="fas fa-scroll mr-2"></i>Transcripts
+                                    <i class="fas fa-chevron-down ml-1 transform group-hover:rotate-180 transition-transform duration-200"></i>
+                                </button>
+                                <div class="absolute left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                                    <a href="{{ url_for('transcripts_category', category='slayer') }}" class="block px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-200 rounded-t-xl">
+                                        <i class="fas fa-sword mr-2 text-red-500"></i>Slayer Carry
+                                    </a>
+                                    <a href="{{ url_for('transcripts_category', category='dungeon') }}" class="block px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-200 rounded-b-xl">
+                                        <i class="fas fa-dungeon mr-2 text-blue-500"></i>Dungeon Carry
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="{{ url_for('analytics') }}" class="nav-link text-gray-700 hover:text-primary transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-primary/10">
+                                <i class="fas fa-chart-line mr-2"></i>Analytics
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- User Info and Actions -->
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden sm:flex items-center space-x-3">
+                            {% if session.user.avatar %}
+                            <img src="https://cdn.discordapp.com/avatars/{{ session.user.id }}/{{ session.user.avatar }}.png" 
+                                 alt="Avatar" class="w-8 h-8 rounded-full border-2 border-primary/30 hover:border-primary transition-colors duration-200">
+                            {% else %}
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            {% endif %}
+                            <span class="text-gray-700 font-medium">{{ session.user.username }}</span>
+                        </div>
+                        <a href="{{ url_for('logout') }}" class="bg-red-500/10 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 rounded-lg transition-all duration-300 font-medium flex items-center space-x-2">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span class="hidden sm:inline">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        {% endif %}
+        
+        <!-- Main Content -->
+        <main class="flex-1 {% if not session.user %}flex items-center justify-center{% endif %}">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        {% if session.user %}
+        <footer class="bg-white/90 backdrop-blur-sm border-t border-white/20 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="text-center text-gray-600">
+                    <p class="text-sm">
+                        <i class="fas fa-shield-alt mr-1 text-primary"></i>
+                        Your transcripts are secure and private • 
+                        <i class="fas fa-heart mr-1 text-red-500"></i>
+                        Made with love by FxG Team
+                    </p>
+                </div>
+            </div>
+        </footer>
+        {% endif %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

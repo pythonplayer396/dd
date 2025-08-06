@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "gg sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #36393f;
+            color: #dcddde;
+            min-height: 100vh;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            background: #5865f2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            z-index: 1000;
+            transition: background-color 0.2s;
+        }
+        
+        .back-button:hover {
+            background: #4752c4;
+        }
+        
+        .chat-header {
+            background-color: #2f3136;
+            border-bottom: 1px solid #202225;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .server-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .channel-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .channel-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #ffffff;
+        }
+        
+        .channel-topic {
+            font-size: 12px;
+            color: #72767d;
+        }
+        
+        .messages-container {
+            padding: 16px 0;
+            max-width: 100%;
+        }
+        
+        .message {
+            padding: 2px 16px;
+            margin-bottom: 17px;
+            position: relative;
+            display: flex;
+            gap: 16px;
+        }
+        
+        .message:hover {
+            background-color: rgba(4, 4, 5, 0.07);
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+        
+        .username {
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .username:hover {
+            text-decoration: underline;
+        }
+        
+        .bot-tag {
+            background: #5865f2;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 1px 4px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+        
+        .timestamp {
+            font-size: 12px;
+            color: #72767d;
+            font-weight: 400;
+        }
+        
+        .message-text {
+            font-size: 16px;
+            line-height: 1.375;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+        
+        .embed {
+            border-left: 4px solid #5865f2;
+            background-color: #2f3136;
+            margin-top: 8px;
+            padding: 8px 12px 16px 16px;
+            border-radius: 4px;
+            max-width: 520px;
+        }
+        
+        .embed-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #00b0f4;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+        
+        .embed-title:hover {
+            text-decoration: underline;
+        }
+        
+        .embed-description {
+            font-size: 14px;
+            line-height: 1.125;
+            white-space: pre-wrap;
+        }
+        
+        .components {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .button {
+            padding: 2px 16px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            min-height: 32px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .button-secondary {
+            background: #4f545c;
+            color: #ffffff;
+        }
+        
+        .button-secondary:hover {
+            background: #5d6269;
+        }
+        
+        .button-danger {
+            background: #da373c;
+            color: #ffffff;
+        }
+        
+        .button-danger:hover {
+            background: #a12d31;
+        }
+        
+        .mention {
+            background: rgba(88, 101, 242, 0.3);
+            color: #dee0fc;
+            padding: 0 2px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .mention:hover {
+            background: rgba(88, 101, 242, 0.5);
+        }
+        
+        .code-block {
+            background: #2f3136;
+            border: 1px solid #202225;
+            border-radius: 4px;
+            padding: 8px;
+            margin: 4px 0;
+            font-family: "Consolas", "Monaco", "Menlo", monospace;
+            font-size: 14px;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        
+        .edited {
+            font-size: 10px;
+            color: #72767d;
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ back_url }}" class="back-button">← Back</a>
+    
+    <div class="chat-header">
+        <img src="{{ guild_icon }}" alt="Server" class="server-icon">
+        <div class="channel-info">
+            <div class="channel-name"># {{ channel_name }}</div>
+            <div class="channel-topic">{{ header_title }}</div>
+        </div>
+    </div>
+    
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="message" id="message-{{ message.id }}">
+            <img src="{{ profiles[message.author_id].avatar or 'https://cdn.discordapp.com/embed/avatars/0.png' }}" 
+                 alt="{{ profiles[message.author_id].author }}" class="avatar">
+            
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username" style="color: {{ profiles[message.author_id].roleColor or '#dcddde' }}">
+                        {{ profiles[message.author_id].author }}
+                    </span>
+                    {% if profiles[message.author_id].bot %}
+                    <span class="bot-tag">Bot</span>
+                    {% endif %}
+                    <span class="timestamp">{{ message.timestamp[:10] }} at {{ message.timestamp[11:16] }}</span>
+                    {% if message.edited %}
+                    <span class="edited">(edited)</span>
+                    {% endif %}
+                </div>
+                
+                {% if message.content %}
+                <div class="message-text">{{ message.content | safe }}</div>
+                {% endif %}
+                
+                {% if message.embeds %}
+                {% for embed in message.embeds %}
+                <div class="embed" style="border-left-color: {{ embed.color or '#5865f2' }}">
+                    {% if embed.title %}
+                    <div class="embed-title">{{ embed.title }}</div>
+                    {% endif %}
+                    {% if embed.description %}
+                    <div class="embed-description">{{ embed.description | safe }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+                
+                {% if message.components %}
+                <div class="components">
+                    {% for component_row in message.components %}
+                    {% for component in component_row %}
+                    {% if component.type == 'button' %}
+                    <button class="button {% if component.style == 'destructive' %}button-danger{% else %}button-secondary{% endif %}"
+                            {% if component.disabled %}disabled{% endif %}>
+                        {{ component.label }}
+                    </button>
+                    {% endif %}
+                    {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
